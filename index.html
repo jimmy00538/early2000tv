@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>那年的電視</title>
+<meta name="description" content="在瀏覽器裡轉台，看台灣 2000 年代初期一整天的電視。">
+<meta property="og:title" content="那年的電視">
+<meta property="og:description" content="在瀏覽器裡轉台，看台灣 2000 年代初期一整天的電視。">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&amp;family=Noto+Serif+TC:wght@900&amp;family=VT323&amp;display=swap">
+<link rel="stylesheet" href="tv.css?v=28">
+</head>
+<body>
+<main id="root-tv">
+  <section id="tv" aria-label="電視畫面">
+    <div id="tube">
+      <div class="glass">
+        <div id="pool"></div>
+        <div id="black"></div>
+        <div id="card" hidden></div>
+        <div id="off" hidden aria-label="收播檢驗圖">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div id="rate"></div>
+        <canvas id="fx" aria-hidden="true"></canvas>
+        <div id="osd" role="status"></div>
+        <div id="info"></div>
+        <div id="vol"></div>
+      </div>
+      <div class="crt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div id="start">
+    <button id="power" type="button" disabled aria-label="打開電視">
+      <span class="led"></span>
+      <span>電源</span>
+    </button>
+  </div>
+
+  <nav id="bar" aria-label="遙控器">
+    <span id="clk"></span>
+    <span id="barn"></span>
+    <button type="button" data-a="now" id="backnow" hidden>回到現在</button>
+    <span class="grp">
+      <button type="button" data-a="down">頻道－</button>
+      <button type="button" data-a="up">頻道＋</button>
+    </span>
+    <button type="button" data-a="guide" class="main">節目表</button>
+    <span class="grp">
+      <button type="button" data-a="voldn">音量－</button>
+      <button type="button" data-a="volup">音量＋</button>
+      <button type="button" data-a="mute">靜音</button>
+    </span>
+    <span class="grp">
+      <button type="button" data-a="next">換一支</button>
+      <button type="button" data-a="skip">跳過廣告</button>
+      <button type="button" data-a="full">全螢幕</button>
+    </span>
+    <button type="button" data-a="power" class="pw">電源</button>
+  </nav>
+
+  <section id="guide" hidden aria-label="節目表">
+    <header>
+      <h2>節目表</h2>
+      <button type="button" data-a="guide">關閉</button>
+    </header>
+    <div id="gch"></div>
+    <div class="day">
+      <h3 id="gh"></h3>
+      <div id="dows"></div>
+      <div id="gl"></div>
+    </div>
+  </section>
+</main>
+<script src="tv.js?v=36"></script>
+</body>
+</html>
