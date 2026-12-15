@@ -239,10 +239,10 @@ def cmd_add(a):
             if ch:
                 sys.exit(f"{a.channel} 台已經存在（{ch['name']}），不能再開一次。")
             ch = {"n": a.channel, "name": a.new_channel, "ads": a.ads, "ad": [], "th": "on", "rt": {},
-                  "idn": [], "brk": [], "op": [], "days": [[[0, a.key, 0]] for _ in range(7)]}
+                  "idn": [], "brk": [], "op": [], "days": [[[h * 60, a.key, 0] for h in range(24)] for _ in range(7)]}
             pos = next((i for i, c in enumerate(D["ch"]) if c["n"] > a.channel), len(D["ch"]))
             D["ch"].insert(pos, ch)
-            print(f"開了新頻道 {a.channel} {a.new_channel}，每天整天播「{g['t']}」")
+            print(f"開了新頻道 {a.channel} {a.new_channel}，每天整天播「{g['t']}」（每小時一個時段）")
         elif not ch:
             sys.exit(f"沒有 {a.channel} 台。要開新頻道請加 --new-channel \"頻道名稱\"")
         if a.at:
